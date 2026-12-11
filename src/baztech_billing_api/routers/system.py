@@ -1,14 +1,16 @@
 import time
-from datetime import UTC, datetime
+from datetime import datetime
 
 from fastapi import APIRouter
 from pydantic import BaseModel
 
 from baztech_billing_api.core import app_config
+from baztech_billing_api.helper import ZoneCode
 
 system_router = APIRouter()
 
 START_TIME = time.monotonic()
+server_zone = ZoneCode.from_server()
 
 
 class RootResponse(BaseModel):
@@ -44,5 +46,7 @@ def get_root() -> RootResponse:
 def healt_check() -> HealthResponse:
     uptime = round(time.monotonic() - START_TIME, 2)
     return HealthResponse(
-        status="ok", uptime_seconds=uptime, timestamp=datetime.now(UTC)
+        status="ok",
+        uptime_seconds=uptime,
+        timestamp=server_zone.convert(datetime.now(ZoneCode.UTC.tz)),
     )
