@@ -13,7 +13,7 @@ uv run fastapi dev src/baztech_billing_api/main.py
 
 Server berjalan di `http://127.0.0.1:8000`. Buka `http://127.0.0.1:8000/docs` untuk mencoba endpoint melalui Swagger UI.
 
-## Structur Folder
+## Struktur Folder
 
 ```bash
 baztech_billing_api/
